@@ -1,0 +1,4 @@
+import { Shell,PageHero } from '@/components/Site'
+import { Award } from 'lucide-react'
+import { credentials, offers, base } from '@/lib/data'
+export default function Certifications(){return <Shell><PageHero kicker="// VERIFIED_CREDENTIALS & LEARNING_ROADMAP" title="Certifications" description="Offer letters, certifications and virtual internships."/><section className="section container"><div className="credential-list">{[...offers,...credentials].map(([title,issuer,category,file],i)=><article className="credential-card" key={title}><div className="credential-icon"><Award/></div><div className="credential-content"><div className="eyebrow">{category}</div><h3>{title}</h3>{file&&<a href={`${base}/docs/${file}`} target="_blank" rel="noreferrer">View PDF ↗</a>}<p>Issuer: {issuer}</p></div><div className="credential-index">{String(i+1).padStart(2,'0')}</div></article>)}</div></section></Shell>}

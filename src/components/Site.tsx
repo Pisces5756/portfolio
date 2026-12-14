@@ -1,0 +1,17 @@
+'use client'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useState, type ReactNode } from 'react'
+import { ArrowUpRight, Menu, X, Terminal, ShieldCheck, Github, Linkedin, Mail, ChevronRight } from 'lucide-react'
+import { nav, email, linkedin } from '@/lib/data'
+
+export function Header(){
+ const path=usePathname(); const [open,setOpen]=useState(false)
+ return <header className="site-header"><div className="nav-wrap"><Link href="/" className="brand"><span className="brand-mark"><Terminal size={18}/></span><span>GRISHMA<span className="brand-blue">MUKADAM</span><small>CYBERSECURITY & DATA SCIENCE</small></span></Link><button className="mobile-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button><nav className={open?'nav-links open':'nav-links'}>{nav.map(n=><Link onClick={()=>setOpen(false)} className={path===n.href?'active':''} key={n.href} href={n.href}>{n.label}</Link>)}</nav></div></header>
+}
+export function Footer(){return <footer className="footer"><div className="footer-grid"><div><Link href="/" className="brand"><span className="brand-mark"><Terminal size={18}/></span><span>GRISHMA<span className="brand-blue">MUKADAM</span><small>CYBERSECURITY & DATA SCIENCE</small></span></Link><p className="muted footer-copy"></p></div><div><div className="eyebrow">$ CORE_NAVIGATION</div><div className="footer-links">{nav.map(n=><Link key={n.href} href={n.href}>› {n.label}</Link>)}</div></div><div><div className="eyebrow">$ CONNECT</div><div className="footer-links"><a href={`mailto:${email}`}>› Email</a><a href={linkedin} target="_blank" rel="noreferrer">› LinkedIn</a></div></div></div><div className="footer-bottom"><span>© 2026 Grishma Mukadam</span></div></footer>}
+export function Shell({children}:{children:ReactNode}){return <><Header/><main>{children}</main><Footer/></>}
+export function PageHero({kicker,title,description}:{kicker:string,title:string,description:string}){return <section className="page-hero"><div className="container"><div className="eyebrow"><span className="pulse"/>{kicker}</div><h1>{title}</h1><p>{description}</p><div className="hero-rule"><span/><span/><span/></div></div></section>}
+export function SectionHead({kicker,title,description}:{kicker:string,title:string,description?:string}){return <div className="section-head"><div className="eyebrow">$ {kicker}</div><h2>{title}</h2>{description&&<p>{description}</p>}</div>}
+export function TerminalPanel(){return <div className="terminal-panel"><div className="terminal-top"><div className="terminal-dots"><i/><i/><i/></div><span>GRISHMA@KALI: ~</span><span className="terminal-live">● LIVE</span></div><div className="terminal-body"><div><span className="term-blue">grishma@kali</span>:<span className="term-purple">~</span>$ whoami</div><h3>Security Student<span className="cursor">_</span></h3><div className="term-dim">// Web Security · SOC · Data Science</div><div className="term-success">[✓] Open to internships</div><div className="term-dim">[✓] Lab: Kali on VirtualBox</div></div></div>}
+export function CTA(){return <section className="cta-band"><div><div className="eyebrow">OPEN TO OPPORTUNITIES</div><h2>Let's build something <span>secure.</span></h2><p>Seeking a security engineering, SOC analyst or application security internship.</p></div><Link className="button button-primary" href="/contact">Start a conversation <ChevronRight size={16}/></Link></section>}
